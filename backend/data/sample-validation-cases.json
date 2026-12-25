@@ -1,0 +1,47 @@
+{
+  "technicalDebtCases": [
+    {
+      "label": "High debt, well-evidenced",
+      "input": {
+        "score": 78,
+        "riskLevel": "high",
+        "factors": [
+          { "name": "low test coverage", "evidence": "only 14% of files have accompanying tests" },
+          { "name": "large files", "evidence": "6 files exceed 800 lines" },
+          { "name": "outdated dependencies", "evidence": "11 dependencies are 2+ major versions behind" }
+        ]
+      }
+    },
+    {
+      "label": "Low debt, thin evidence",
+      "input": {
+        "score": 22,
+        "riskLevel": "low",
+        "factors": [
+          { "name": "dependency freshness", "evidence": "all dependencies are current" }
+        ]
+      }
+    }
+  ],
+  "futureHealthCases": [
+    {
+      "label": "Declining trend, plenty of history",
+      "input": { "interval": "6m", "commitTrend": "declining", "churnRate": 0.46, "dataPoints": 12 }
+    },
+    {
+      "label": "Improving trend, very little history",
+      "input": { "interval": "3m", "commitTrend": "increasing", "churnRate": 0.08, "dataPoints": 2 }
+    }
+  ],
+  "predictionApproachSample": {
+    "label": "6 months of commit history for suggestSimplePredictionApproach",
+    "input": [
+      { "period": "2026-07", "commitCount": 40 },
+      { "period": "2026-08", "commitCount": 35 },
+      { "period": "2026-09", "commitCount": 31 },
+      { "period": "2026-10", "commitCount": 18 },
+      { "period": "2026-11", "commitCount": 15 },
+      { "period": "2026-12", "commitCount": 12 }
+    ]
+  }
+}
